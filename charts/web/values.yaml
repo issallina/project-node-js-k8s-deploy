@@ -1,0 +1,29 @@
+replicaCount: 1
+
+image:
+  repository: k8projectacr2xtihl.azurecr.io/web
+  tag: "v1"
+  pullPolicy: Always
+
+service:
+  name: web-service
+  type: LoadBalancer
+  port: 80
+  targetPort: 3000
+
+config:
+  PORT: "3000"
+  API_HOST: "http://api-service:3001"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+autoscaling:
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+data:
+  PORT: {{ .Values.config.PORT | quote }}
+  API_HOST: {{ .Values.config.API_HOST | quote }}

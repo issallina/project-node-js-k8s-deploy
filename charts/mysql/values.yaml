@@ -1,0 +1,26 @@
+image:
+  repository: mysql
+  tag: "8.0"
+  pullPolicy: IfNotPresent
+
+service:
+  name: mysql-service
+  port: 3306
+
+database:
+  name: tododb
+  user: appuser
+  password: AppUserPass123!
+  rootPassword: RootPass123!
+
+storage:
+  size: 5Gi
+  storageClassName: managed-csi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 500m
+    memory: 1Gi

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+data:
+  PORT: {{ .Values.config.PORT | quote }}
+  DB: {{ .Values.config.DB | quote }}
+  DBHOST: {{ .Values.config.DBHOST | quote }}
+  DBPORT: {{ .Values.config.DBPORT | quote }}
