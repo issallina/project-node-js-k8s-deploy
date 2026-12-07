@@ -1,26 +1,21 @@
 replicaCount: 1
-
 image:
   repository: k8projectacr2xtihl.azurecr.io/api
-  tag: "v1"
+  tag: "bc5d292cfd6bc0802acfe67a89a20ee9149359db"
   pullPolicy: Always
-
 service:
   name: api-service
   type: ClusterIP
   port: 3001
   targetPort: 3001
-
 config:
   PORT: "3001"
   DB: "tododb"
   DBHOST: "mysql-service"
   DBPORT: "3306"
-
 secret:
   DBUSER: "appuser"
   DBPASS: "AppUserPass123!"
-
 resources:
   requests:
     cpu: 100m
@@ -28,7 +23,6 @@ resources:
   limits:
     cpu: 300m
     memory: 256Mi
-
 autoscaling:
   minReplicas: 1
   maxReplicas: 5
